@@ -169,12 +169,12 @@ const CATEGORIES = [
 ];
 
 const AVATAR_OPTIONS = [
-  { id: 'bone', label: 'Bone Master', icon: Bone, bg: 'bg-[#C86D51]' },
-  { id: 'brain', label: 'Neuro Specialist', icon: Brain, bg: 'bg-[#3B82F6]' },
+  { id: 'bone', label: 'Bone Master', icon: Bone, bg: 'bg-[#0284C7]' },
+  { id: 'brain', label: 'Neuro Specialist', icon: Brain, bg: 'bg-[#2563EB]' },
   { id: 'stethoscope', label: 'Resident Doctor', icon: Stethoscope, bg: 'bg-[#10B981]' },
-  { id: 'microscope', label: 'Pathologist', icon: Microscope, bg: 'bg-[#8B5CF6]' },
-  { id: 'activity', label: 'Cardio Pro', icon: Activity, bg: 'bg-[#EF4444]' },
-  { id: 'shield', label: 'Anatomy Guardian', icon: ShieldCheck, bg: 'bg-[#F59E0B]' },
+  { id: 'microscope', label: 'Pathologist', icon: Microscope, bg: 'bg-[#6366F1]' },
+  { id: 'activity', label: 'Cardio Pro', icon: Activity, bg: 'bg-[#F59E0B]' },
+  { id: 'shield', label: 'Anatomy Guardian', icon: ShieldCheck, bg: 'bg-[#0EA5E9]' },
 ];
 
 const handleSafeImageFallback = (e, originalUrl) => {
@@ -465,6 +465,23 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('anamy_theme', darkMode ? 'dark' : 'light');
   }, [darkMode]);
+
+  // ==========================================
+  // DYNAMIC FAVICON UPDATER (/anamy_favicon.jpg)
+  // ==========================================
+  useEffect(() => {
+    const updateFavicon = (href) => {
+      let link = document.querySelector("link[rel~='icon']");
+      if (!link) {
+        link = document.createElement('link');
+        link.rel = 'icon';
+        document.head.appendChild(link);
+      }
+      link.type = 'image/jpeg';
+      link.href = href;
+    };
+    updateFavicon('/anamy_favicon.jpg');
+  }, []);
 
   useEffect(() => {
     SoundFX.soundEnabled = soundOn;
@@ -999,20 +1016,20 @@ export default function App() {
 
   return (
     <div className={`min-h-screen font-sans pb-12 transition-colors duration-300 ${
-      darkMode ? 'bg-[#121110] text-[#F3EFE6]' : 'bg-[#FAF7F2] text-[#2C2623]'
+      darkMode ? 'bg-[#060E1F] text-[#F0F7FF]' : 'bg-[#F0F7FF] text-[#0B192C]'
     }`}>
       {/* UNSAVED SETTINGS CONFIRMATION MODAL */}
       {showUnsavedSettingsModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className={`rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border-2 ${
-            darkMode ? 'bg-[#1C1A18] border-[#38332E]' : 'bg-white border-[#E6E0D4]'
+            darkMode ? 'bg-[#0D1B38] border-[#1E3A6E]' : 'bg-white border-[#BAE0FF]'
           }`}>
-            <div className="w-12 h-12 rounded-2xl bg-[#FFF7ED] text-[#EA580C] flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-2xl bg-[#FEF3C7] text-[#D97706] flex items-center justify-center mx-auto">
               <AlertCircle className="w-6 h-6" />
             </div>
             <div className="text-center space-y-1">
-              <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ยังไม่ได้บันทึกการตั้งค่า</h3>
-              <p className="text-xs text-[#9E948A]">
+              <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ยังไม่ได้บันทึกการตั้งค่า</h3>
+              <p className="text-xs text-[#6482A8]">
                 คุณได้เลือกไอคอนใหม่ไว้ ต้องการบันทึกก่อนย้อนกลับหรือไม่?
               </p>
             </div>
@@ -1020,7 +1037,7 @@ export default function App() {
               <button
                 onMouseEnter={() => SoundFX.hover()}
                 onClick={handleSaveAndLeaveSettings}
-                className="w-full py-3 rounded-xl bg-[#C86D51] text-white text-xs font-bold hover:bg-[#b05b41] transition-all cursor-pointer shadow-xs"
+                className="w-full py-3 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white text-xs font-bold hover:opacity-95 transition-all cursor-pointer shadow-xs"
               >
                 บันทึกแล้วกลับหน้าหลัก
               </button>
@@ -1028,7 +1045,7 @@ export default function App() {
                 onMouseEnter={() => SoundFX.hover()}
                 onClick={handleDiscardAndLeaveSettings}
                 className={`w-full py-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  darkMode ? 'bg-[#292522] text-[#E6E0D4] hover:bg-[#38332E]' : 'bg-[#F3EFE6] text-[#2C2623] hover:bg-[#E6E0D4]'
+                  darkMode ? 'bg-[#15284C] text-[#DCEBFF] hover:bg-[#1E3A6E]' : 'bg-[#E2F0FF] text-[#0B192C] hover:bg-[#BAE0FF]'
                 }`}
               >
                 ไม่บันทึก (ละทิ้งการเปลี่ยนแปลง)
@@ -1036,7 +1053,7 @@ export default function App() {
               <button
                 onMouseEnter={() => SoundFX.hover()}
                 onClick={() => { SoundFX.click(); setShowUnsavedSettingsModal(false); }}
-                className="w-full py-2 text-xs font-bold text-[#9E948A] hover:text-[#C86D51] cursor-pointer"
+                className="w-full py-2 text-xs font-bold text-[#6482A8] hover:text-[#0284C7] cursor-pointer"
               >
                 อยู่หน้านี้ต่อ
               </button>
@@ -1049,14 +1066,14 @@ export default function App() {
       {showSignOutModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
           <div className={`rounded-3xl max-w-sm w-full p-6 space-y-4 shadow-2xl border-2 ${
-            darkMode ? 'bg-[#1C1A18] border-[#38332E]' : 'bg-white border-[#E6E0D4]'
+            darkMode ? 'bg-[#0D1B38] border-[#1E3A6E]' : 'bg-white border-[#BAE0FF]'
           }`}>
             <div className="w-12 h-12 rounded-2xl bg-[#FCEEEE] text-[#C94A4A] flex items-center justify-center mx-auto">
               <LogOut className="w-6 h-6" />
             </div>
             <div className="text-center space-y-1">
-              <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ยืนยันการออกจากระบบ?</h3>
-              <p className="text-xs text-[#9E948A]">
+              <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ยืนยันการออกจากระบบ?</h3>
+              <p className="text-xs text-[#6482A8]">
                 คุณต้องการออกจากบัญชี Google ({user?.email}) ใช่หรือไม่?
               </p>
             </div>
@@ -1064,7 +1081,7 @@ export default function App() {
               <button
                 onClick={() => { SoundFX.click(); setShowSignOutModal(false); }}
                 className={`flex-1 py-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
-                  darkMode ? 'bg-[#292522] text-[#E6E0D4] hover:bg-[#38332E]' : 'bg-[#F3EFE6] text-[#2C2623] hover:bg-[#E6E0D4]'
+                  darkMode ? 'bg-[#15284C] text-[#DCEBFF] hover:bg-[#1E3A6E]' : 'bg-[#E2F0FF] text-[#0B192C] hover:bg-[#BAE0FF]'
                 }`}
               >
                 ยกเลิก
@@ -1083,17 +1100,17 @@ export default function App() {
       {/* 2. MANDATORY LOGIN PROMPT MODAL */}
       {showLoginPromptModal && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-          <div className={`rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border-2 border-[#C86D51] ${
-            darkMode ? 'bg-[#1C1A18]' : 'bg-white'
+          <div className={`rounded-3xl max-w-md w-full p-6 sm:p-7 space-y-5 shadow-2xl border-2 border-[#0284C7] ${
+            darkMode ? 'bg-[#0D1B38]' : 'bg-white'
           }`}>
             <div className={`w-14 h-14 rounded-2xl border flex items-center justify-center mx-auto shadow-xs ${
-              darkMode ? 'bg-[#292522] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+              darkMode ? 'bg-[#15284C] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
             }`}>
-              <Lock className="w-7 h-7 text-[#C86D51]" />
+              <Lock className="w-7 h-7 text-[#0284C7]" />
             </div>
             <div className="text-center space-y-2">
-              <h3 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>กรุณาเข้าสู่ระบบก่อนใช้งาน</h3>
-              <p className="text-xs text-[#9E948A] leading-relaxed">
+              <h3 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>กรุณาเข้าสู่ระบบก่อนใช้งาน</h3>
+              <p className="text-xs text-[#6482A8] leading-relaxed">
                 ระบบจะแยกประวัติคะแนนของแต่ละบัญชีอย่างเป็นส่วนตัว กรุณาล็อกอินด้วย Google เพื่อเริ่มทำแบบทดสอบและดูผลคะแนนของคุณ
               </p>
             </div>
@@ -1102,7 +1119,7 @@ export default function App() {
                 onClick={handleGoogleSignIn}
                 disabled={isSigningIn}
                 className={`w-full flex items-center justify-center gap-3 py-3.5 px-4 rounded-2xl border-2 font-extrabold text-sm hover:-translate-y-0.5 active:translate-y-0 shadow-sm transition-all cursor-pointer ${
-                  darkMode ? 'bg-[#292522] border-[#C86D51] text-white' : 'bg-white border-[#2C2623] text-[#2C2623]'
+                  darkMode ? 'bg-[#15284C] border-[#38BDF8] text-white' : 'bg-white border-[#0284C7] text-[#0B192C]'
                 }`}
               >
                 <svg className="w-4 h-4" viewBox="0 0 24 24">
@@ -1116,7 +1133,7 @@ export default function App() {
 
               <button
                 onClick={() => { SoundFX.click(); setShowLoginPromptModal(false); }}
-                className="w-full py-2.5 text-xs font-bold text-[#9E948A] hover:text-[#C86D51] cursor-pointer"
+                className="w-full py-2.5 text-xs font-bold text-[#6482A8] hover:text-[#0284C7] cursor-pointer"
               >
                 ปิดหน้าต่าง
               </button>
@@ -1127,7 +1144,7 @@ export default function App() {
 
       {/* TOP NAVBAR */}
       <header className={`sticky top-0 z-30 border-b backdrop-blur-md transition-colors ${
-        darkMode ? 'border-[#2C2723] bg-[#161413]/95' : 'border-[#E6E0D4] bg-[#FFFDF9]/95'
+        darkMode ? 'border-[#1A2F5A] bg-[#081329]/95' : 'border-[#BAE0FF] bg-[#FFFFFF]/95'
       }`}>
         <div className="max-w-5xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
           <button
@@ -1138,12 +1155,24 @@ export default function App() {
             }}
             className="flex items-center gap-2 sm:gap-3 text-left group hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer min-w-0"
           >
-            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-[#C86D51] flex items-center justify-center text-white shadow-xs shrink-0">
-              <Bone className="w-5 h-5 sm:w-6 sm:h-6" />
+            <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-xl sm:rounded-2xl bg-gradient-to-br from-[#0284C7] to-[#1D4ED8] flex items-center justify-center text-white shadow-sm ring-2 ring-[#38BDF8]/40 shrink-0 overflow-hidden">
+              <img
+                src="/anamy_favicon.jpg"
+                alt="Anamy Logo"
+                className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.style.display = 'none';
+                }}
+              />
             </div>
             <div className="min-w-0">
-              <h1 className={`text-base sm:text-xl md:text-2xl font-black tracking-tight truncate ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>Anamy Game</h1>
-              <p className="text-[10px] sm:text-xs text-[#9E948A] truncate hidden xs:block">ระบบทดสอบโครงกระดูกมนุษย์</p>
+              <div className="flex items-center gap-1.5">
+                <h1 className={`text-base sm:text-xl md:text-2xl font-black tracking-tight truncate ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>Anamy Game</h1>
+                <span className="hidden sm:inline-block px-2 py-0.5 text-[10px] font-black rounded-full bg-gradient-to-r from-[#FACC15] to-[#F59E0B] text-[#0B192C] shadow-2xs">
+                  X-RAY QUIZ
+                </span>
+              </div>
+              <p className="text-[10px] sm:text-xs text-[#6482A8] truncate hidden xs:block">ระบบทดสอบโครงกระดูกมนุษย์</p>
             </div>
           </button>
 
@@ -1154,11 +1183,11 @@ export default function App() {
               title={soundOn ? 'ปิดเสียงเอฟเฟกต์' : 'เปิดเสียงเอฟเฟกต์'}
               className={`p-2 sm:p-2.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer ${
                 darkMode
-                  ? 'bg-[#221F1C] border-[#38332E] text-[#E6E0D4] hover:bg-[#2C2723]'
-                  : 'bg-white border-[#E6E0D4] text-[#2C2623] hover:bg-[#FAF7F2]'
+                  ? 'bg-[#0F2142] border-[#1E3A6E] text-[#DCEBFF] hover:bg-[#162E5C]'
+                  : 'bg-white border-[#BAE0FF] text-[#0B192C] hover:bg-[#F0F7FF]'
               }`}
             >
-              {soundOn ? <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#C86D51]" /> : <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#9E948A]" />}
+              {soundOn ? <Volume2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#0284C7]" /> : <VolumeX className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#6482A8]" />}
             </button>
 
             <button
@@ -1167,15 +1196,15 @@ export default function App() {
               title={darkMode ? 'สลับเป็นโหมดสว่าง' : 'สลับเป็นโหมดมืด'}
               className={`p-2 sm:p-2.5 rounded-xl sm:rounded-2xl border transition-all cursor-pointer ${
                 darkMode
-                  ? 'bg-[#221F1C] border-[#38332E] text-amber-400 hover:bg-[#2C2723]'
-                  : 'bg-white border-[#E6E0D4] text-neutral-600 hover:bg-[#FAF7F2]'
+                  ? 'bg-[#0F2142] border-[#1E3A6E] text-[#FACC15] hover:bg-[#162E5C]'
+                  : 'bg-white border-[#BAE0FF] text-[#0284C7] hover:bg-[#F0F7FF]'
               }`}
             >
               {darkMode ? <Sun className="w-3.5 h-3.5 sm:w-4 sm:h-4" /> : <Moon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
             </button>
 
             {screen === 'quiz-play' ? (
-              <div className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FCEEEE] text-[#C94A4A] text-[11px] sm:text-xs font-extrabold shadow-xs">
+              <div className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#FEF3C7] text-[#B45309] border border-[#F59E0B]/40 text-[11px] sm:text-xs font-extrabold shadow-xs">
                 <Lock className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
                 <span className="hidden xs:inline">กำลังสอบ</span>
               </div>
@@ -1187,19 +1216,19 @@ export default function App() {
                     onMouseEnter={() => SoundFX.hover()}
                     title="คลิกเพื่อจัดการโปรไฟล์และการตั้งค่า"
                     className={`flex items-center gap-1.5 sm:gap-2.5 px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl sm:rounded-2xl border shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer group ${
-                      darkMode ? 'bg-[#221F1C] hover:bg-[#2C2723] border-[#38332E]' : 'bg-[#F3EFE6] hover:bg-[#E6E0D4] border-[#E6E0D4]'
+                      darkMode ? 'bg-[#0F2142] hover:bg-[#162E5C] border-[#1E3A6E]' : 'bg-[#E2F0FF] hover:bg-[#BAE0FF] border-[#BAE0FF]'
                     }`}
                   >
                     <div className={`w-5 h-5 sm:w-6 sm:h-6 rounded-lg sm:rounded-xl ${activeAvatarObj.bg} text-white flex items-center justify-center shadow-xs shrink-0`}>
                       {renderAvatarIcon(customAvatar, "w-3 h-3 sm:w-3.5 sm:h-3.5")}
                     </div>
                     <div className="text-left hidden md:block">
-                      <div className={`text-xs font-black max-w-[110px] lg:max-w-[130px] truncate leading-tight ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                      <div className={`text-xs font-black max-w-[110px] lg:max-w-[130px] truncate leading-tight ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                         {playerName || user.displayName || 'ผู้สอบ'}
                       </div>
-                      <div className="text-[10px] text-[#9E948A] leading-tight">ตั้งค่าโปรไฟล์</div>
+                      <div className="text-[10px] text-[#6482A8] leading-tight">ตั้งค่าโปรไฟล์</div>
                     </div>
-                    <Settings className="w-3.5 h-3.5 text-[#9E948A] group-hover:rotate-45 transition-transform shrink-0" />
+                    <Settings className="w-3.5 h-3.5 text-[#6482A8] group-hover:rotate-45 transition-transform shrink-0" />
                   </button>
                 ) : (
                   <button
@@ -1207,7 +1236,7 @@ export default function App() {
                     onMouseEnter={() => SoundFX.hover()}
                     disabled={isSigningIn}
                     className={`flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-1.5 sm:py-2 rounded-xl text-xs font-extrabold border hover:-translate-y-0.5 active:translate-y-0 shadow-xs transition-all cursor-pointer ${
-                      darkMode ? 'bg-[#221F1C] border-[#38332E] text-white hover:bg-[#2C2723]' : 'bg-white border-[#E6E0D4] text-[#2C2623] hover:bg-[#FAF7F2]'
+                      darkMode ? 'bg-[#0F2142] border-[#1E3A6E] text-white hover:bg-[#162E5C]' : 'bg-white border-[#BAE0FF] text-[#0B192C] hover:bg-[#F0F7FF]'
                     }`}
                   >
                     <svg className="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24">
@@ -1232,7 +1261,7 @@ export default function App() {
                       }
                     }}
                     onMouseEnter={() => SoundFX.hover()}
-                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-[#C86D51] text-white text-xs font-bold hover:-translate-y-0.5 active:translate-y-0 shadow-xs transition-all cursor-pointer"
+                    className="flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white text-xs font-bold hover:-translate-y-0.5 active:translate-y-0 shadow-xs transition-all cursor-pointer"
                   >
                     <Home className="w-3.5 h-3.5" />
                     <span className="hidden sm:inline">หน้าหลัก</span>
@@ -1247,25 +1276,36 @@ export default function App() {
       <main className="max-w-5xl mx-auto px-3 sm:px-4 pt-4 sm:pt-6">
         {screen === 'home' && (
           <div className="space-y-6">
-            <div className={`border rounded-3xl p-6 sm:p-8 shadow-xs space-y-5 transition-colors ${
-              darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-[#FFFFFF] border-[#E6E0D4]'
+            <div className={`border rounded-3xl p-6 sm:p-8 shadow-xs space-y-5 transition-colors relative overflow-hidden ${
+              darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-[#FFFFFF] border-[#BAE0FF]'
             }`}>
-              <div>
-                <h2 className={`text-2xl sm:text-3xl font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
-                  Hello welcome to Anamy Game
-                </h2>
-                <p className="text-xs sm:text-sm text-[#9E948A] mt-1">
-                  {user 
-                    ? `เข้าสู่ระบบเรียบร้อยด้วยบัญชี: ${user.email}`
-                    : '⚠️ บังคับเข้าสู่ระบบ Google ที่ปุ่มด้านบนขวาก่อนเริ่มทำการทดสอบ'}
-                </p>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-[#FACC15] to-[#F59E0B] text-[#0B192C] text-[11px] font-black mb-2 shadow-2xs">
+                    <span>✦ BONE ANATOMY QUIZ ✦</span>
+                  </div>
+                  <h2 className={`text-2xl sm:text-3xl font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
+                    Hello welcome to Anamy Game
+                  </h2>
+                  <p className="text-xs sm:text-sm text-[#6482A8] mt-1">
+                    {user 
+                      ? `เข้าสู่ระบบเรียบร้อยด้วยบัญชี: ${user.email}`
+                      : '⚠️ บังคับเข้าสู่ระบบ Google ที่ปุ่มด้านบนขวาก่อนเริ่มทำการทดสอบ'}
+                  </p>
+                </div>
+                <img
+                  src="/anamy_favicon.jpg"
+                  alt="Anatomy Mascot"
+                  className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl object-cover shadow-md border-2 border-[#38BDF8] self-start sm:self-center shrink-0"
+                  onError={(e) => { e.target.style.display = 'none'; }}
+                />
               </div>
 
               <div className={`border rounded-2xl p-4 ${
-                darkMode ? 'bg-[#221F1C] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+                darkMode ? 'bg-[#081329] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
               }`}>
                 <div className="flex items-center justify-between mb-2">
-                  <label className={`text-xs font-extrabold flex items-center gap-2 ${darkMode ? 'text-neutral-200' : 'text-[#2C2623]'}`}>
+                  <label className={`text-xs font-extrabold flex items-center gap-2 ${darkMode ? 'text-sky-100' : 'text-[#0B192C]'}`}>
                     <div className={`w-5 h-5 rounded-lg ${activeAvatarObj.bg} text-white flex items-center justify-center`}>
                       {renderAvatarIcon(customAvatar, "w-3 h-3")}
                     </div>
@@ -1274,7 +1314,7 @@ export default function App() {
                   {user ? (
                     <button 
                       onClick={handleOpenSettings} 
-                      className="text-[11px] text-[#C86D51] hover:underline font-bold cursor-pointer"
+                      className="text-[11px] text-[#0284C7] dark:text-[#38BDF8] hover:underline font-bold cursor-pointer"
                     >
                       เปลี่ยนไอคอนโปรไฟล์
                     </button>
@@ -1288,8 +1328,8 @@ export default function App() {
                   onChange={(e) => setPlayerName(e.target.value)}
                   placeholder={user ? "ระบุชื่อหรือรหัสนักศึกษา..." : "กรุณากดล็อกอิน Google ด้านบนก่อน..."}
                   disabled={!user}
-                  className={`w-full border rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:border-[#C86D51] transition-colors ${
-                    darkMode ? 'bg-[#181615] text-white border-[#38332E]' : 'bg-white text-[#2C2623] border-[#E6E0D4]'
+                  className={`w-full border rounded-xl px-4 py-3 text-sm font-bold focus:outline-none focus:border-[#0284C7] transition-colors ${
+                    darkMode ? 'bg-[#0C1933] text-white border-[#1E3A6E]' : 'bg-white text-[#0B192C] border-[#BAE0FF]'
                   } ${nameInputError ? 'border-[#C94A4A]' : ''} ${!user ? 'cursor-not-allowed opacity-60' : ''}`}
                 />
                 {nameInputError && (
@@ -1298,7 +1338,7 @@ export default function App() {
                   </p>
                 )}
                 {!user && (
-                  <p className="text-xs font-bold text-[#C86D51] mt-2 flex items-center gap-1.5">
+                  <p className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] mt-2 flex items-center gap-1.5">
                     <AlertCircle className="w-3.5 h-3.5" />
                     <span>กรุณากดล็อกอินด้วย Google ที่มุมขวาบนเพื่อเริ่มใช้งาน</span>
                   </p>
@@ -1319,16 +1359,16 @@ export default function App() {
                 }}
                 className={`rounded-3xl p-6 text-left border-2 transition-all flex items-start gap-4 hover:-translate-y-1 active:translate-y-0 shadow-sm cursor-pointer ${
                   selectedHomeMenu === 'quiz-setup'
-                    ? darkMode ? 'bg-[#26211D] border-[#C86D51] ring-4 ring-[#C86D51]/20' : 'bg-[#FFFDF9] border-[#C86D51] ring-4 ring-[#C86D51]/15'
-                    : darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                    ? darkMode ? 'bg-[#102447] border-[#38BDF8] ring-4 ring-[#38BDF8]/20' : 'bg-[#F0F9FF] border-[#0284C7] ring-4 ring-[#0284C7]/15'
+                    : darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
                 }`}
               >
-                <div className="w-12 h-12 rounded-2xl bg-[#C86D51] text-white flex items-center justify-center shrink-0">
+                <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-[#0284C7] to-[#2563EB] text-white flex items-center justify-center shrink-0 shadow-xs">
                   <Play className="w-6 h-6 fill-current" />
                 </div>
                 <div>
-                  <h3 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>เริ่มทำแบบทดสอบ</h3>
-                  <p className="text-xs text-[#9E948A]">
+                  <h3 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>เริ่มทำแบบทดสอบ</h3>
+                  <p className="text-xs text-[#6482A8]">
                     {user ? 'เข้าสอบจริง บันทึกคะแนนลงประวัติทันที' : 'ต้องเข้าสู่ระบบ Google ก่อนเริ่ม'}
                   </p>
                 </div>
@@ -1346,18 +1386,18 @@ export default function App() {
                 }}
                 className={`rounded-3xl p-6 text-left border-2 transition-all flex items-start gap-4 hover:-translate-y-1 active:translate-y-0 shadow-sm cursor-pointer ${
                   selectedHomeMenu === 'history'
-                    ? darkMode ? 'bg-[#26211D] border-[#C86D51] ring-4 ring-[#C86D51]/20' : 'bg-[#FFFDF9] border-[#C86D51] ring-4 ring-[#C86D51]/15'
-                    : darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                    ? darkMode ? 'bg-[#102447] border-[#38BDF8] ring-4 ring-[#38BDF8]/20' : 'bg-[#F0F9FF] border-[#0284C7] ring-4 ring-[#0284C7]/15'
+                    : darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
                 }`}
               >
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center shrink-0 ${
-                  darkMode ? 'bg-[#292522] text-[#F3EFE6]' : 'bg-[#F3EFE6] text-[#2C2623]'
+                  darkMode ? 'bg-[#15284C] text-[#FACC15]' : 'bg-[#FEF3C7] text-[#D97706]'
                 }`}>
                   <History className="w-6 h-6" />
                 </div>
                 <div>
-                  <h3 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ประวัติคะแนนย้อนหลัง</h3>
-                  <p className="text-xs text-[#9E948A]">
+                  <h3 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ประวัติคะแนนย้อนหลัง</h3>
+                  <p className="text-xs text-[#6482A8]">
                     {user ? 'ดูคะแนนเฉพาะบัญชีของคุณ และตรวจสอบเฉลยรายข้อ' : 'ล็อกอินเพื่อดูประวัติคะแนนส่วนตัว'}
                   </p>
                 </div>
@@ -1369,7 +1409,7 @@ export default function App() {
                 <button
                   onMouseEnter={() => SoundFX.hover()}
                   onClick={handleConfirmHomeMenu}
-                  className="px-8 py-4 rounded-2xl bg-[#C86D51] text-white font-extrabold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-8 py-4 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-extrabold shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center gap-2 cursor-pointer"
                 >
                   <Check className="w-5 h-5" />
                   <span>ยืนยันการเลือกเมนู</span>
@@ -1386,12 +1426,12 @@ export default function App() {
               <button
                 onMouseEnter={() => SoundFX.hover()}
                 onClick={handleAttemptLeaveSettings}
-                className="text-xs font-bold text-[#9E948A] hover:underline cursor-pointer flex items-center gap-1"
+                className="text-xs font-bold text-[#6482A8] hover:underline cursor-pointer flex items-center gap-1"
               >
                 <ArrowLeft className="w-4 h-4" />
                 <span>กลับหน้าหลัก</span>
               </button>
-              <h2 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ตั้งค่าโปรไฟล์ & บัญชีผู้ใช้</h2>
+              <h2 className={`text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ตั้งค่าโปรไฟล์ & บัญชีผู้ใช้</h2>
               <div className="w-12"></div>
             </div>
 
@@ -1403,19 +1443,19 @@ export default function App() {
             )}
 
             <div className={`border rounded-3xl p-6 sm:p-8 space-y-6 shadow-xs ${
-              darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+              darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
             }`}>
               <div className={`flex items-center gap-4 p-4 rounded-2xl border transition-all ${
-                darkMode ? 'bg-[#221F1C] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+                darkMode ? 'bg-[#081329] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
               }`}>
                 <div className={`w-14 h-14 rounded-2xl ${draftAvatarObj.bg} text-white flex items-center justify-center shrink-0 shadow-sm transition-colors duration-200`}>
                   {renderAvatarIcon(draftAvatar, "w-7 h-7")}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className={`font-black text-base truncate ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                  <h3 className={`font-black text-base truncate ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                     {playerName || user?.displayName || 'ผู้สอบ'}
                   </h3>
-                  <p className="text-xs text-[#9E948A] truncate">{user?.email || 'ไม่มีอีเมล'}</p>
+                  <p className="text-xs text-[#6482A8] truncate">{user?.email || 'ไม่มีอีเมล'}</p>
                   <span className="inline-block mt-1 text-[10px] bg-[#ECFDF5] text-[#059669] px-2 py-0.5 rounded-full font-bold">
                     ✓ บัญชี Google ยืนยันแล้ว
                   </span>
@@ -1424,11 +1464,11 @@ export default function App() {
 
               <div className="space-y-3">
                 <div className="flex justify-between items-center">
-                  <label className={`block text-xs font-extrabold ${darkMode ? 'text-neutral-200' : 'text-[#2C2623]'}`}>
+                  <label className={`block text-xs font-extrabold ${darkMode ? 'text-sky-100' : 'text-[#0B192C]'}`}>
                     เลือกไอคอน Role ประจำตัว (Custom Avatar):
                   </label>
                   {draftAvatar !== customAvatar && (
-                    <span className="text-[11px] text-[#C86D51] font-bold">* ยังไม่ได้กดบันทึก</span>
+                    <span className="text-[11px] text-[#F59E0B] font-bold">* ยังไม่ได้กดบันทึก</span>
                   )}
                 </div>
                 
@@ -1447,18 +1487,18 @@ export default function App() {
                         }}
                         className={`p-3 rounded-2xl border-2 flex items-center gap-3 transition-all cursor-pointer ${
                           isSelected
-                            ? 'border-[#C86D51] bg-[#C86D51]/10 ring-2 ring-[#C86D51]/30 shadow-xs'
+                            ? 'border-[#0284C7] bg-[#0284C7]/15 ring-2 ring-[#38BDF8]/40 shadow-xs'
                             : darkMode
-                            ? 'border-[#38332E] bg-[#221F1C] hover:bg-[#2A2623]'
-                            : 'border-[#E6E0D4] bg-white hover:bg-[#FAF7F2]'
+                            ? 'border-[#1E3A6E] bg-[#081329] hover:bg-[#13264D]'
+                            : 'border-[#BAE0FF] bg-white hover:bg-[#F0F7FF]'
                         }`}
                       >
                         <div className={`w-9 h-9 rounded-xl ${av.bg} text-white flex items-center justify-center shrink-0`}>
                           <IconComp className="w-5 h-5" />
                         </div>
                         <div className="text-left">
-                          <div className={`text-xs font-bold ${darkMode ? 'text-neutral-200' : 'text-[#2C2623]'}`}>{av.label}</div>
-                          {isSelected && <span className="text-[10px] text-[#C86D51] font-black">Selected</span>}
+                          <div className={`text-xs font-bold ${darkMode ? 'text-sky-100' : 'text-[#0B192C]'}`}>{av.label}</div>
+                          {isSelected && <span className="text-[10px] text-[#0284C7] dark:text-[#38BDF8] font-black">Selected</span>}
                         </div>
                       </button>
                     );
@@ -1470,7 +1510,7 @@ export default function App() {
                 <button
                   onMouseEnter={() => SoundFX.hover()}
                   onClick={handleSaveSettings}
-                  className="flex-1 py-3.5 rounded-2xl bg-[#C86D51] text-white font-extrabold text-xs shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="flex-1 py-3.5 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-extrabold text-xs shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Check className="w-4 h-4" />
                   <span>บันทึกการตั้งค่าไอคอน</span>
@@ -1490,17 +1530,17 @@ export default function App() {
 
         {screen === 'quiz-setup' && (
           <div className="max-w-3xl mx-auto space-y-6">
-            <button onClick={() => { SoundFX.click(); setScreen('home'); }} className="text-xs font-bold text-[#9E948A] hover:underline cursor-pointer">
+            <button onClick={() => { SoundFX.click(); setScreen('home'); }} className="text-xs font-bold text-[#6482A8] hover:underline cursor-pointer">
               ← กลับหน้าหลัก
             </button>
             
             {setupStep === 1 && (
               <div className={`border rounded-3xl p-6 space-y-6 ${
-                darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
               }`}>
                 <div>
-                  <h2 className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ขั้นตอนที่ 1: เลือกระบบการสอบ</h2>
-                  <p className="text-xs text-[#9E948A] mt-1">กรุณาเลือกรูปแบบข้อสอบที่คุณต้องการทดสอบ</p>
+                  <h2 className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ขั้นตอนที่ 1: เลือกระบบการสอบ</h2>
+                  <p className="text-xs text-[#6482A8] mt-1">กรุณาเลือกรูปแบบข้อสอบที่คุณต้องการทดสอบ</p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -1508,22 +1548,22 @@ export default function App() {
                     onClick={() => { SoundFX.select(); setExamMode('mcq'); }}
                     className={`p-5 rounded-2xl border-2 text-left flex flex-col gap-4 transition-all hover:-translate-y-1 active:translate-y-0 cursor-pointer ${
                       examMode === 'mcq'
-                        ? 'border-[#C86D51] bg-[#C86D51]/10 ring-4 ring-[#C86D51]/10 shadow-sm'
-                        : darkMode ? 'border-[#38332E] bg-[#221F1C]' : 'border-[#E6E0D4] bg-white'
+                        ? 'border-[#0284C7] bg-[#0284C7]/10 ring-4 ring-[#38BDF8]/20 shadow-sm'
+                        : darkMode ? 'border-[#1E3A6E] bg-[#081329]' : 'border-[#BAE0FF] bg-white'
                     }`}
                   >
                     <div className={`w-full h-28 rounded-xl flex items-center justify-center overflow-hidden border ${
-                      darkMode ? 'bg-[#292522] border-[#38332E]' : 'bg-[#F3EFE6] border-[#E6E0D4]'
+                      darkMode ? 'bg-[#11244A] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                     }`}>
                       <div className="space-y-1.5 w-3/4">
-                        <div className="h-2 w-full bg-[#C86D51] rounded-full"></div>
-                        <div className="h-2 w-2/3 bg-[#9E948A] rounded-full"></div>
-                        <div className="h-2 w-1/2 bg-[#9E948A] rounded-full"></div>
+                        <div className="h-2 w-full bg-[#0284C7] rounded-full"></div>
+                        <div className="h-2 w-2/3 bg-[#6482A8] rounded-full"></div>
+                        <div className="h-2 w-1/2 bg-[#6482A8] rounded-full"></div>
                       </div>
                     </div>
                     <div>
-                      <h3 className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ปรนัย (MCQ)</h3>
-                      <p className="text-[11px] text-[#9E948A]">เลือกช้อยส์ A, B, C, D ที่ถูกต้อง</p>
+                      <h3 className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ปรนัย (MCQ)</h3>
+                      <p className="text-[11px] text-[#6482A8]">เลือกช้อยส์ A, B, C, D ที่ถูกต้อง</p>
                     </div>
                   </button>
 
@@ -1531,22 +1571,22 @@ export default function App() {
                     onClick={() => { SoundFX.select(); setExamMode('fill'); }}
                     className={`p-5 rounded-2xl border-2 text-left flex flex-col gap-4 transition-all hover:-translate-y-1 active:translate-y-0 cursor-pointer ${
                       examMode === 'fill'
-                        ? 'border-[#C86D51] bg-[#C86D51]/10 ring-4 ring-[#C86D51]/10 shadow-sm'
-                        : darkMode ? 'border-[#38332E] bg-[#221F1C]' : 'border-[#E6E0D4] bg-white'
+                        ? 'border-[#0284C7] bg-[#0284C7]/10 ring-4 ring-[#38BDF8]/20 shadow-sm'
+                        : darkMode ? 'border-[#1E3A6E] bg-[#081329]' : 'border-[#BAE0FF] bg-white'
                     }`}
                   >
                     <div className={`w-full h-28 rounded-xl flex items-center justify-center overflow-hidden border ${
-                      darkMode ? 'bg-[#292522] border-[#38332E]' : 'bg-[#F3EFE6] border-[#E6E0D4]'
+                      darkMode ? 'bg-[#11244A] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                     }`}>
                       <div className={`w-3/4 border rounded-lg p-2 text-[10px] font-bold shadow-xs ${
-                        darkMode ? 'bg-[#181615] border-[#38332E] text-neutral-400' : 'bg-white border-[#2C2623] text-[#786F68]'
+                        darkMode ? 'bg-[#081329] border-[#1E3A6E] text-sky-300' : 'bg-white border-[#0284C7] text-[#0284C7]'
                       }`}>
                         Type here...
                       </div>
                     </div>
                     <div>
-                      <h3 className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>เติมคำ (Fill-in)</h3>
-                      <p className="text-[11px] text-[#9E948A]">พิมพ์ชื่อกระดูกภาษาอังกฤษด้วยตนเอง</p>
+                      <h3 className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>เติมคำ (Fill-in)</h3>
+                      <p className="text-[11px] text-[#6482A8]">พิมพ์ชื่อกระดูกภาษาอังกฤษด้วยตนเอง</p>
                     </div>
                   </button>
 
@@ -1554,21 +1594,21 @@ export default function App() {
                     onClick={() => { SoundFX.select(); setExamMode('matching'); }}
                     className={`p-5 rounded-2xl border-2 text-left flex flex-col gap-4 transition-all hover:-translate-y-1 active:translate-y-0 cursor-pointer ${
                       examMode === 'matching'
-                        ? 'border-[#C86D51] bg-[#C86D51]/10 ring-4 ring-[#C86D51]/10 shadow-sm'
-                        : darkMode ? 'border-[#38332E] bg-[#221F1C]' : 'border-[#E6E0D4] bg-white'
+                        ? 'border-[#0284C7] bg-[#0284C7]/10 ring-4 ring-[#38BDF8]/20 shadow-sm'
+                        : darkMode ? 'border-[#1E3A6E] bg-[#081329]' : 'border-[#BAE0FF] bg-white'
                     }`}
                   >
                     <div className={`w-full h-28 rounded-xl flex items-center justify-center overflow-hidden border ${
-                      darkMode ? 'bg-[#292522] border-[#38332E]' : 'bg-[#F3EFE6] border-[#E6E0D4]'
+                      darkMode ? 'bg-[#11244A] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                     }`}>
                       <div className="flex flex-col gap-2 w-3/4 justify-center items-center">
-                        <div className="w-10 h-8 rounded-lg bg-[#C86D51]/30 border border-[#C86D51] flex items-center justify-center text-[9px] font-bold">IMAGE</div>
-                        <div className="w-8 h-4 rounded-md bg-[#10B981] text-white flex items-center justify-center text-[8px] font-bold">DRAG</div>
+                        <div className="w-10 h-8 rounded-lg bg-[#0284C7]/25 border border-[#0284C7] flex items-center justify-center text-[9px] font-bold text-[#0284C7] dark:text-[#38BDF8]">IMAGE</div>
+                        <div className="w-8 h-4 rounded-md bg-[#FACC15] text-[#0B192C] flex items-center justify-center text-[8px] font-black">DRAG</div>
                       </div>
                     </div>
                     <div>
-                      <h3 className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>จับคู่ (Drag & Drop)</h3>
-                      <p className="text-[11px] text-[#9E948A]">ลากคำศัพท์ด้านล่างไปวางในกล่องรูปด้านบน</p>
+                      <h3 className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>จับคู่ (Drag & Drop)</h3>
+                      <p className="text-[11px] text-[#6482A8]">ลากคำศัพท์ด้านล่างไปวางในกล่องรูปด้านบน</p>
                     </div>
                   </button>
                 </div>
@@ -1576,7 +1616,7 @@ export default function App() {
                 <div className="flex justify-end pt-2">
                   <button
                     onClick={() => { SoundFX.click(); setSetupStep(2); }}
-                    className="px-8 py-3.5 rounded-2xl bg-[#C86D51] text-white font-extrabold text-sm flex items-center gap-2 shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                    className="px-8 py-3.5 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-extrabold text-sm flex items-center gap-2 shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
                   >
                     <span>ถัดไป: เลือกส่วนที่จะสอบ</span>
                     <ChevronRight className="w-4 h-4" />
@@ -1587,16 +1627,16 @@ export default function App() {
 
             {setupStep === 2 && (
               <div className={`border rounded-3xl p-6 space-y-6 ${
-                darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
               }`}>
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ขั้นตอนที่ 2: เลือกหมวดหมู่กระดูก</h2>
-                    <p className="text-xs text-[#9E948A] mt-1">เลือกส่วนของร่างกายที่ต้องการทดสอบ</p>
+                    <h2 className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ขั้นตอนที่ 2: เลือกหมวดหมู่กระดูก</h2>
+                    <p className="text-xs text-[#6482A8] mt-1">เลือกส่วนของร่างกายที่ต้องการทดสอบ</p>
                   </div>
                   <button
                     onClick={() => { SoundFX.click(); setSetupStep(1); }}
-                    className="text-xs font-bold text-[#C86D51] hover:underline cursor-pointer"
+                    className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline cursor-pointer"
                   >
                     ← เปลี่ยนรูปแบบสอบ
                   </button>
@@ -1612,19 +1652,19 @@ export default function App() {
                         onClick={() => { SoundFX.select(); setQuizCategory(cat.id); }}
                         className={`p-4 rounded-2xl border text-left flex items-start gap-3.5 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
                           isSelected
-                            ? 'border-2 border-[#C86D51] bg-[#C86D51]/10 shadow-sm'
-                            : darkMode ? 'border-[#38332E] bg-[#221F1C]' : 'border-[#E6E0D4] bg-white'
+                            ? 'border-2 border-[#0284C7] bg-[#0284C7]/10 shadow-sm'
+                            : darkMode ? 'border-[#1E3A6E] bg-[#081329]' : 'border-[#BAE0FF] bg-white'
                         }`}
                       >
                         <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
-                          isSelected ? 'bg-[#C86D51] text-white' : darkMode ? 'bg-[#2E2925] text-[#E6E0D4]' : 'bg-[#F3EFE6] text-[#2C2623]'
+                          isSelected ? 'bg-gradient-to-br from-[#0284C7] to-[#2563EB] text-white' : darkMode ? 'bg-[#15284C] text-[#DCEBFF]' : 'bg-[#E2F0FF] text-[#0B192C]'
                         }`}>
                           <IconComp className="w-5 h-5" />
                         </div>
                         <div>
-                          <div className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>{cat.nameEn}</div>
-                          <div className="text-xs text-[#C86D51] font-bold">{cat.nameTh}</div>
-                          <p className="text-[11px] text-[#9E948A] mt-1 leading-relaxed">{cat.desc}</p>
+                          <div className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>{cat.nameEn}</div>
+                          <div className="text-xs text-[#0284C7] dark:text-[#38BDF8] font-bold">{cat.nameTh}</div>
+                          <p className="text-[11px] text-[#6482A8] mt-1 leading-relaxed">{cat.desc}</p>
                         </div>
                       </button>
                     );
@@ -1633,7 +1673,7 @@ export default function App() {
 
                 <button
                   onClick={handleStartQuizSession}
-                  className="w-full py-4 rounded-2xl bg-[#C86D51] text-white font-extrabold text-base shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  className="w-full py-4 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-extrabold text-base shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <Play className="w-5 h-5 fill-current" />
                   <span>เริ่มทำแบบทดสอบทันที</span>
@@ -1648,12 +1688,12 @@ export default function App() {
             {showEarlyExitModal && (
               <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className={`border-2 border-[#EF4444] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl ${
-                  darkMode ? 'bg-[#1C1A18]' : 'bg-white'
+                  darkMode ? 'bg-[#0D1B38]' : 'bg-white'
                 }`}>
-                  <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ยุติการสอบก่อนกำหนด?</h3>
+                  <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ยุติการสอบก่อนกำหนด?</h3>
                   <p className="text-xs text-[#EF4444]">ข้อที่เหลือจะถูกคิดเป็น 0 คะแนนและบันทึกผลทันที</p>
                   <div className="flex gap-2">
-                    <button onClick={() => { SoundFX.click(); setShowEarlyExitModal(false); }} className="flex-1 py-3 rounded-xl bg-neutral-600 text-white text-xs font-bold hover:bg-neutral-700 transition-all cursor-pointer">ทำต่อ</button>
+                    <button onClick={() => { SoundFX.click(); setShowEarlyExitModal(false); }} className="flex-1 py-3 rounded-xl bg-slate-600 text-white text-xs font-bold hover:bg-slate-700 transition-all cursor-pointer">ทำต่อ</button>
                     <button onClick={processFinalSubmission} className="flex-1 py-3 rounded-xl bg-[#EF4444] text-white text-xs font-bold hover:bg-red-600 transition-all cursor-pointer">ยอมรับและตรวจผล</button>
                   </div>
                 </div>
@@ -1662,14 +1702,14 @@ export default function App() {
 
             {showUnansweredWarning && (
               <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-                <div className={`border-2 border-[#C86D51] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl ${
-                  darkMode ? 'bg-[#1C1A18]' : 'bg-white'
+                <div className={`border-2 border-[#0284C7] rounded-3xl max-w-md w-full p-6 space-y-4 shadow-xl ${
+                  darkMode ? 'bg-[#0D1B38]' : 'bg-white'
                 }`}>
-                  <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>⚠️ มีข้อที่ยังไม่ได้ตอบ</h3>
-                  <p className="text-xs text-[#9E948A]">คุณยังทำข้อสอบไม่ครบทุกข้อ ต้องการส่งตรวจและบันทึกคะแนนเลยหรือไม่?</p>
+                  <h3 className={`text-base font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>⚠️ มีข้อที่ยังไม่ได้ตอบ</h3>
+                  <p className="text-xs text-[#6482A8]">คุณยังทำข้อสอบไม่ครบทุกข้อ ต้องการส่งตรวจและบันทึกคะแนนเลยหรือไม่?</p>
                   <div className="flex gap-2">
-                    <button onClick={() => { SoundFX.click(); setShowUnansweredWarning(false); }} className="flex-1 py-3 rounded-xl bg-neutral-600 text-white text-xs font-bold hover:bg-neutral-700 transition-all cursor-pointer">กลับไปทำต่อ</button>
-                    <button onClick={processFinalSubmission} className="flex-1 py-3 rounded-xl bg-[#C86D51] text-white text-xs font-bold hover:bg-[#b05b41] transition-all cursor-pointer">ยืนยันตรวจและบันทึก</button>
+                    <button onClick={() => { SoundFX.click(); setShowUnansweredWarning(false); }} className="flex-1 py-3 rounded-xl bg-slate-600 text-white text-xs font-bold hover:bg-slate-700 transition-all cursor-pointer">กลับไปทำต่อ</button>
+                    <button onClick={processFinalSubmission} className="flex-1 py-3 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white text-xs font-bold hover:opacity-95 transition-all cursor-pointer">ยืนยันตรวจและบันทึก</button>
                   </div>
                 </div>
               </div>
@@ -1677,16 +1717,16 @@ export default function App() {
 
             {/* TOP PROGRESS BAR */}
             <div className={`border rounded-2xl p-3 sm:p-4 space-y-2.5 sm:space-y-3 shadow-xs ${
-              darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+              darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
             }`}>
               <div className="flex justify-between items-center gap-2">
-                <span className={`text-xs sm:text-sm font-extrabold truncate ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                <span className={`text-xs sm:text-sm font-extrabold truncate ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                   {examMode === 'matching' ? `โหมดจับคู่ (${Object.keys(matchingSlots).length}/${quizPool.length} ตอบแล้ว)` : `ข้อที่ ${currentIndex + 1} / ${quizPool.length}`}
                 </span>
                 <div className="flex items-center gap-2 shrink-0">
                   <button 
                     onClick={() => { SoundFX.click(); setShowEarlyExitModal(true); }} 
-                    className="px-3 sm:px-3.5 py-1.5 sm:py-2 bg-[#C86D51] text-white rounded-xl text-[11px] sm:text-xs font-extrabold shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
+                    className="px-3 sm:px-3.5 py-1.5 sm:py-2 bg-gradient-to-r from-[#F59E0B] to-[#D97706] text-white rounded-xl text-[11px] sm:text-xs font-extrabold shadow-xs hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer"
                   >
                     ส่งข้อสอบ / บันทึกผล
                   </button>
@@ -1698,11 +1738,11 @@ export default function App() {
                   {quizPool.map((_, idx) => {
                     const isAnswered = answersMap[idx] !== undefined && answersMap[idx] !== '';
                     const isCurrent = currentIndex === idx;
-                    let btnColor = darkMode ? 'bg-[#292522] text-[#9E948A]' : 'bg-[#E6E0D4] text-[#786F68]';
+                    let btnColor = darkMode ? 'bg-[#15284C] text-[#7E9BC2]' : 'bg-[#E2F0FF] text-[#4C6A92]';
                     if (isAnswered) {
                       btnColor = 'bg-[#10B981] text-white';
                     } else if (isCurrent) {
-                      btnColor = darkMode ? 'bg-white text-black ring-2 ring-[#C86D51]' : 'bg-[#2C2623] text-white ring-2 ring-[#C86D51]';
+                      btnColor = darkMode ? 'bg-[#FACC15] text-[#0B192C] ring-2 ring-[#38BDF8]' : 'bg-[#0284C7] text-white ring-2 ring-[#FACC15]';
                     }
                     return (
                       <button
@@ -1727,13 +1767,13 @@ export default function App() {
                 <div className="space-y-4 sm:space-y-6">
                   {/* TOP SECTION: LARGE BONE IMAGES WITH SLOTS UNDERNEATH */}
                   <div className={`border rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4 shadow-xs ${
-                    darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                    darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
                   }`}>
                     <div className="flex items-center justify-between">
-                      <h3 className={`text-sm sm:text-base font-black ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                      <h3 className={`text-sm sm:text-base font-black ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                         1. โครงกระดูกข้อสอบ
                       </h3>
-                      <span className="text-[11px] text-[#9E948A] sm:hidden">แตะคำศัพท์ด้านล่างแล้วแตะช่องนี้</span>
+                      <span className="text-[11px] text-[#6482A8] sm:hidden">แตะคำศัพท์ด้านล่างแล้วแตะช่องนี้</span>
                     </div>
 
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 pt-1">
@@ -1746,20 +1786,20 @@ export default function App() {
                             key={bone.id}
                             className={`border-2 rounded-2xl p-3 flex flex-col justify-between transition-all ${
                               isHovered
-                                ? 'border-[#C86D51] ring-4 ring-[#C86D51]/30 scale-[1.02]'
+                                ? 'border-[#38BDF8] ring-4 ring-[#38BDF8]/30 scale-[1.02]'
                                 : assignedAnswer
                                 ? darkMode ? 'border-[#10B981] bg-[#10B981]/5' : 'border-[#10B981] bg-[#ECFDF5]/50'
-                                : darkMode ? 'border-[#38332E] bg-[#221F1C]' : 'border-[#E6E0D4] bg-[#FAF7F2]'
+                                : darkMode ? 'border-[#1E3A6E] bg-[#081329]' : 'border-[#BAE0FF] bg-[#F0F7FF]'
                             }`}
                           >
                             <div className="flex justify-between items-center mb-1.5">
-                              <span className="text-[11px] font-black px-2 py-0.5 rounded-md bg-[#C86D51] text-white">
+                              <span className="text-[11px] font-black px-2 py-0.5 rounded-md bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white">
                                 ข้อ #{bIdx + 1}
                               </span>
                             </div>
 
                             <div className={`w-full h-36 sm:h-44 rounded-xl flex items-center justify-center p-2 mb-2 sm:mb-3 ${
-                              darkMode ? 'bg-[#181615]' : 'bg-white'
+                              darkMode ? 'bg-[#060E1F]' : 'bg-white'
                             }`}>
                               {!imageLoadFailed[bone.id] ? (
                                 <img
@@ -1776,7 +1816,7 @@ export default function App() {
                                   }}
                                 />
                               ) : (
-                                <div className="text-[11px] text-[#9E948A] text-center font-bold">
+                                <div className="text-[11px] text-[#6482A8] text-center font-bold">
                                   {bone.nameEn}
                                 </div>
                               )}
@@ -1792,10 +1832,10 @@ export default function App() {
                                 assignedAnswer
                                   ? 'border-solid border-[#10B981] bg-[#10B981] text-white font-extrabold shadow-xs hover:bg-[#059669]'
                                   : isHovered
-                                  ? 'border-[#C86D51] bg-[#C86D51]/15 text-[#C86D51] font-bold'
+                                  ? 'border-[#38BDF8] bg-[#0284C7]/15 text-[#0284C7] dark:text-[#38BDF8] font-bold'
                                   : selectedWordForClickDrop
-                                  ? 'border-[#3B82F6] bg-[#3B82F6]/10 text-[#3B82F6] font-bold ring-2 ring-[#3B82F6]/30 animate-pulse'
-                                  : darkMode ? 'border-[#4A433D] text-[#9E948A] hover:border-[#C86D51]' : 'border-[#C4B8AB] text-[#786F68] hover:border-[#C86D51]'
+                                  ? 'border-[#FACC15] bg-[#FACC15]/15 text-[#B45309] dark:text-[#FACC15] font-bold ring-2 ring-[#FACC15]/40 animate-pulse'
+                                  : darkMode ? 'border-[#2B4C8C] text-[#7E9BC2] hover:border-[#38BDF8]' : 'border-[#93C5FD] text-[#4C6A92] hover:border-[#0284C7]'
                               }`}
                             >
                               {assignedAnswer ? (
@@ -1828,20 +1868,20 @@ export default function App() {
                     className={`border-2 rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-3 sm:space-y-4 shadow-xs transition-all ${
                       hoveredDropTarget === 'bank'
                         ? 'border-[#EF4444] bg-[#EF4444]/10'
-                        : darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                        : darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
                     }`}
                   >
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2">
                       <div>
-                        <h3 className={`text-sm sm:text-base font-black ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                        <h3 className={`text-sm sm:text-base font-black ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                           2. รายการคำศัพท์ (Word Bank)
                         </h3>
-                        <p className="text-[11px] sm:text-xs text-[#9E948A]">
+                        <p className="text-[11px] sm:text-xs text-[#6482A8]">
                           ลากคำศัพท์หรือแตะเลือกคำศัพท์ไปใส่ในช่องใต้ภาพ (แตะซ้ำหรือลากกลับเพื่อยกเลิก)
                         </p>
                       </div>
                       {selectedWordForClickDrop && (
-                        <div className="text-[11px] sm:text-xs bg-[#3B82F6] text-white px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl font-bold flex items-center justify-between gap-2 self-start sm:self-auto">
+                        <div className="text-[11px] sm:text-xs bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-xl font-bold flex items-center justify-between gap-2 self-start sm:self-auto">
                           <span>กำลังเลือก: {selectedWordForClickDrop}</span>
                           <button onClick={() => setSelectedWordForClickDrop(null)} className="underline cursor-pointer">ยกเลิก</button>
                         </div>
@@ -1849,7 +1889,7 @@ export default function App() {
                     </div>
 
                     <div className={`min-h-[64px] sm:min-h-[70px] p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 border-dashed flex flex-wrap items-center gap-2 sm:gap-3 ${
-                      darkMode ? 'bg-[#221F1C] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+                      darkMode ? 'bg-[#081329] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                     }`}>
                       {unassignedItems.length === 0 ? (
                         <div className="w-full text-center py-2 text-xs font-bold text-[#10B981] flex items-center justify-center gap-1.5">
@@ -1868,13 +1908,13 @@ export default function App() {
                               onMouseEnter={() => SoundFX.hover()}
                               className={`px-3 sm:px-4 py-2 sm:py-2.5 rounded-xl border-2 font-black text-xs flex items-center gap-1.5 sm:gap-2 cursor-grab active:cursor-grabbing hover:-translate-y-0.5 active:translate-y-0 shadow-xs transition-all select-none ${
                                 isSelected
-                                  ? 'bg-[#3B82F6] text-white border-[#3B82F6] ring-4 ring-[#3B82F6]/30'
+                                  ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white border-[#38BDF8] ring-4 ring-[#38BDF8]/30'
                                   : darkMode
-                                  ? 'bg-[#292522] border-[#4A433D] text-white hover:border-[#C86D51]'
-                                  : 'bg-white border-[#E6E0D4] text-[#2C2623] hover:border-[#C86D51]'
+                                  ? 'bg-[#15284C] border-[#2B4C8C] text-white hover:border-[#38BDF8]'
+                                  : 'bg-white border-[#BAE0FF] text-[#0B192C] hover:border-[#0284C7]'
                               }`}
                             >
-                              <GripHorizontal className="w-3.5 h-3.5 text-[#9E948A] shrink-0" />
+                              <GripHorizontal className="w-3.5 h-3.5 text-[#6482A8] shrink-0" />
                               <span>{item.nameEn}</span>
                             </div>
                           );
@@ -1885,7 +1925,7 @@ export default function App() {
                     <div className="pt-2">
                       <button
                         onClick={checkUnansweredAndFinish}
-                        className="w-full py-3.5 sm:py-4 rounded-2xl bg-[#C86D51] text-white font-extrabold text-sm shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer flex items-center justify-center gap-2"
+                        className="w-full py-3.5 sm:py-4 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-extrabold text-sm shadow-md hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer flex items-center justify-center gap-2"
                       >
                         <Check className="w-4 h-4" />
                         <span>ส่งตรวจคำตอบโหมดจับคู่ ({Object.keys(matchingSlots).length}/{quizPool.length} ข้อ)</span>
@@ -1900,7 +1940,7 @@ export default function App() {
                 return (
                   <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
                     <div className={`lg:col-span-6 border rounded-2xl sm:rounded-3xl p-4 sm:p-5 flex items-center justify-center min-h-[260px] sm:min-h-[340px] shadow-xs relative ${
-                      darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                      darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
                     }`}>
                       {currentQuizBone.imageUrl && !imageLoadFailed[currentQuizBone.id] ? (
                         <img
@@ -1920,15 +1960,15 @@ export default function App() {
                           }}
                         />
                       ) : (
-                        <div className="text-xs text-[#9E948A]">ไม่พบรูปภาพ ({currentQuizBone.nameEn})</div>
+                        <div className="text-xs text-[#6482A8]">ไม่พบรูปภาพ ({currentQuizBone.nameEn})</div>
                       )}
                     </div>
 
                     <div className={`lg:col-span-6 border rounded-2xl sm:rounded-3xl p-4 sm:p-6 space-y-4 flex flex-col justify-between shadow-xs ${
-                      darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                      darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
                     }`}>
                       <div className="space-y-3 sm:space-y-4">
-                        <h2 className={`text-base sm:text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                        <h2 className={`text-base sm:text-lg font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                           {examMode === 'fill' ? 'พิมพ์ชื่อภาษาอังกฤษของกระดูกในภาพ:' : 'กระดูกส่วนที่ชี้ในภาพคือข้อใด?'}
                         </h2>
 
@@ -1943,12 +1983,12 @@ export default function App() {
                                   onClick={() => handleSelectOption(option)}
                                   className={`w-full p-3 sm:p-4 rounded-xl sm:rounded-2xl border text-left flex items-center gap-3 transition-all hover:-translate-y-0.5 active:translate-y-0 cursor-pointer ${
                                     isSelected 
-                                      ? darkMode ? 'bg-[#C86D51] text-white border-[#C86D51] shadow-md' : 'bg-[#2C2623] text-white border-[#2C2623] shadow-md' 
-                                      : darkMode ? 'bg-[#221F1C] hover:bg-[#2A2623] border-[#38332E]' : 'bg-[#FAF7F2] hover:bg-[#F3EFE6] border-[#E6E0D4]'
+                                      ? 'bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white border-[#38BDF8] shadow-md' 
+                                      : darkMode ? 'bg-[#081329] hover:bg-[#13264D] border-[#1E3A6E]' : 'bg-[#F0F7FF] hover:bg-[#E2F0FF] border-[#BAE0FF]'
                                   }`}
                                 >
                                   <span className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg sm:rounded-xl flex items-center justify-center text-xs font-extrabold shrink-0 ${
-                                    isSelected ? 'bg-white text-[#C86D51]' : 'bg-[#C86D51] text-white'
+                                    isSelected ? 'bg-[#FACC15] text-[#0B192C]' : 'bg-[#0284C7] text-white'
                                   }`}>
                                     {String.fromCharCode(65 + idx)}
                                   </span>
@@ -1964,8 +2004,8 @@ export default function App() {
                               value={answersMap[currentIndex] || ''}
                               onChange={(e) => handleFillInput(e.target.value)}
                               placeholder="ตอบเป็นภาษาอังกฤษ"
-                              className={`w-full border rounded-xl sm:rounded-2xl px-4 py-3 sm:py-3.5 text-sm sm:text-base font-bold focus:outline-none focus:border-[#C86D51] ${
-                                darkMode ? 'bg-[#221F1C] border-[#38332E] text-white' : 'bg-[#FAF7F2] border-[#E6E0D4] text-[#2C2623]'
+                              className={`w-full border rounded-xl sm:rounded-2xl px-4 py-3 sm:py-3.5 text-sm sm:text-base font-bold focus:outline-none focus:border-[#0284C7] ${
+                                darkMode ? 'bg-[#081329] border-[#1E3A6E] text-white' : 'bg-[#F0F7FF] border-[#BAE0FF] text-[#0B192C]'
                               }`}
                             />
                           </div>
@@ -1973,14 +2013,14 @@ export default function App() {
                       </div>
 
                       {/* NAVIGATION BUTTONS */}
-                      <div className={`flex gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t ${darkMode ? 'border-[#2C2723]' : 'border-[#E6E0D4]'}`}>
+                      <div className={`flex gap-2.5 sm:gap-3 pt-3 sm:pt-4 border-t ${darkMode ? 'border-[#1A2F5A]' : 'border-[#BAE0FF]'}`}>
                         <button
                           disabled={currentIndex === 0}
                           onClick={() => handleJumpToQuestion(currentIndex - 1)}
                           className={`flex-1 py-3 sm:py-3.5 rounded-xl font-extrabold text-xs flex items-center justify-center gap-1 transition-all ${
                             currentIndex === 0 
-                              ? darkMode ? 'bg-[#181615] text-neutral-600 cursor-not-allowed' : 'bg-[#FAF7F2] text-[#A89F96] cursor-not-allowed' 
-                              : darkMode ? 'bg-[#292522] text-[#E6E0D4] hover:-translate-y-0.5 cursor-pointer' : 'bg-[#F3EFE6] text-[#2C2623] hover:-translate-y-0.5 cursor-pointer'
+                              ? darkMode ? 'bg-[#081329] text-slate-600 cursor-not-allowed' : 'bg-[#F0F7FF] text-slate-400 cursor-not-allowed' 
+                              : darkMode ? 'bg-[#15284C] text-[#DCEBFF] hover:-translate-y-0.5 cursor-pointer' : 'bg-[#E2F0FF] text-[#0B192C] hover:-translate-y-0.5 cursor-pointer'
                           }`}
                         >
                           <ChevronLeft className="w-4 h-4 shrink-0" />
@@ -1990,7 +2030,7 @@ export default function App() {
                         {currentIndex + 1 < quizPool.length ? (
                           <button
                             onClick={() => handleJumpToQuestion(currentIndex + 1)}
-                            className="flex-1 py-3 sm:py-3.5 rounded-xl bg-[#C86D51] text-white font-extrabold text-xs flex items-center justify-center gap-1 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-xs"
+                            className="flex-1 py-3 sm:py-3.5 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white font-extrabold text-xs flex items-center justify-center gap-1 hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-xs"
                           >
                             <span>ข้อถัดไป</span>
                             <ChevronRight className="w-4 h-4 shrink-0" />
@@ -2035,18 +2075,16 @@ export default function App() {
           return (
             <div className="max-w-3xl mx-auto space-y-6">
               <div className={`border-2 rounded-3xl overflow-hidden shadow-md ${
-                darkMode ? 'bg-[#1A1816] border-[#38332E]' : 'bg-white border-[#2C2623]'
+                darkMode ? 'bg-[#0C1933] border-[#1E3A6E]' : 'bg-white border-[#0284C7]'
               }`}>
-                <div className={`px-6 py-4 flex justify-between items-center ${
-                  darkMode ? 'bg-[#292522] text-white' : 'bg-[#2C2623] text-white'
-                }`}>
+                <div className="px-6 py-4 flex justify-between items-center bg-gradient-to-r from-[#0B192C] to-[#1E3A8A] text-white">
                   <div>
                     <h2 className="text-base font-extrabold">สรุปผลการทดสอบ (Score Summary)</h2>
-                    <p className="text-[11px] text-[#10B981] font-bold">
+                    <p className="text-[11px] text-[#38BDF8] font-bold">
                       ✓ บันทึกผลคะแนนลงประวัติส่วนตัวของคุณเรียบร้อยแล้ว
                     </p>
                   </div>
-                  <span className="px-3 py-1 bg-[#C86D51] rounded-full text-xs font-bold">
+                  <span className="px-3 py-1 bg-[#FACC15] text-[#0B192C] rounded-full text-xs font-black">
                     ครั้งที่ {latestResultRecord.attemptNumber}
                   </span>
                 </div>
@@ -2054,7 +2092,7 @@ export default function App() {
                   
                   {/* VIVID CIRCULAR PROGRESS GRAPH */}
                   <div className={`border rounded-3xl p-6 flex flex-col sm:flex-row items-center gap-6 shadow-xs ${
-                    darkMode ? 'bg-[#221F1C] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+                    darkMode ? 'bg-[#081329] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                   }`}>
                     <div className="relative w-40 h-40 flex items-center justify-center shrink-0">
                       <svg className="w-full h-full -rotate-90 drop-shadow-xs" viewBox="0 0 100 100">
@@ -2063,7 +2101,7 @@ export default function App() {
                           cy="50"
                           r={radius}
                           fill="transparent"
-                          stroke={darkMode ? '#332D28' : '#E2E8F0'}
+                          stroke={darkMode ? '#15284C' : '#DBEAFE'}
                           strokeWidth="11"
                         />
                         {correct > 0 && (
@@ -2104,32 +2142,32 @@ export default function App() {
                         )}
                       </svg>
                       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                        <span className={`text-3xl font-black tracking-tight ${darkMode ? 'text-white' : 'text-[#0F172A]'}`}>
+                        <span className={`text-3xl font-black tracking-tight ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                           {latestResultRecord.percentage}%
                         </span>
-                        <span className="text-[11px] font-black uppercase text-[#94A3B8] tracking-wider mt-0.5">SCORE</span>
+                        <span className="text-[11px] font-black uppercase text-[#6482A8] tracking-wider mt-0.5">SCORE</span>
                       </div>
                     </div>
 
                     <div className="flex-1 space-y-3 w-full">
-                      <div className={`flex justify-between items-center text-xs font-bold border-b pb-2 ${darkMode ? 'border-[#38332E]' : 'border-[#E6E0D4]'}`}>
-                        <span className={`flex items-center gap-2 ${darkMode ? 'text-neutral-300' : 'text-[#2C2623]'}`}>
+                      <div className={`flex justify-between items-center text-xs font-bold border-b pb-2 ${darkMode ? 'border-[#1E3A6E]' : 'border-[#BAE0FF]'}`}>
+                        <span className={`flex items-center gap-2 ${darkMode ? 'text-sky-100' : 'text-[#0B192C]'}`}>
                           <div className={`w-5 h-5 rounded-md ${activeAvatarObj.bg} text-white flex items-center justify-center`}>
                             {renderAvatarIcon(latestResultRecord.avatarId || customAvatar, "w-3 h-3")}
                           </div>
                           <span>ผู้สอบ:</span>
                         </span>
-                        <span className={`font-extrabold ${darkMode ? 'text-white' : 'text-[#0F172A]'}`}>{latestResultRecord.playerName}</span>
+                        <span className={`font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>{latestResultRecord.playerName}</span>
                       </div>
                       {latestResultRecord.userEmail && (
-                        <div className={`flex justify-between items-center text-xs font-bold border-b pb-2 ${darkMode ? 'border-[#38332E]' : 'border-[#E6E0D4]'}`}>
-                          <span className={darkMode ? 'text-neutral-300' : 'text-[#2C2623]'}>📧 บัญชี Google:</span>
-                          <span className="text-[#10B981] font-bold">{latestResultRecord.userEmail}</span>
+                        <div className={`flex justify-between items-center text-xs font-bold border-b pb-2 ${darkMode ? 'border-[#1E3A6E]' : 'border-[#BAE0FF]'}`}>
+                          <span className={darkMode ? 'text-sky-100' : 'text-[#0B192C]'}>📧 บัญชี Google:</span>
+                          <span className="text-[#0284C7] dark:text-[#38BDF8] font-bold">{latestResultRecord.userEmail}</span>
                         </div>
                       )}
-                      <div className={`flex justify-between items-center text-xs font-bold border-b pb-2 ${darkMode ? 'border-[#38332E]' : 'border-[#E6E0D4]'}`}>
-                        <span className={darkMode ? 'text-neutral-300' : 'text-[#2C2623]'}>🦴 หมวดหมู่:</span>
-                        <span className="text-[#9E948A]">{latestResultRecord.category}</span>
+                      <div className={`flex justify-between items-center text-xs font-bold border-b pb-2 ${darkMode ? 'border-[#1E3A6E]' : 'border-[#BAE0FF]'}`}>
+                        <span className={darkMode ? 'text-sky-100' : 'text-[#0B192C]'}>🦴 หมวดหมู่:</span>
+                        <span className="text-[#6482A8]">{latestResultRecord.category}</span>
                       </div>
                       
                       <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 pt-1">
@@ -2163,7 +2201,7 @@ export default function App() {
 
                   {/* DETAILED QUESTION REVIEW INLINE EXPANDABLE */}
                   <div className="space-y-3 pt-2">
-                    <h3 className={`text-sm font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                    <h3 className={`text-sm font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                       ผลการทำข้อสอบรายข้อ (คลิกเพื่อขยายดูรายละเอียด):
                     </h3>
                     <div className="space-y-3">
@@ -2171,7 +2209,7 @@ export default function App() {
                         const isExpanded = expandedReviewIndex === idx;
                         return (
                           <div key={idx} className={`border rounded-2xl overflow-hidden transition-all shadow-xs ${
-                            darkMode ? 'border-[#38332E] bg-[#1C1A18]' : 'border-[#E6E0D4] bg-white'
+                            darkMode ? 'border-[#1E3A6E] bg-[#0C1933]' : 'border-[#BAE0FF] bg-white'
                           }`}>
                             <div
                               onClick={() => { SoundFX.click(); setExpandedReviewIndex(isExpanded ? null : idx); }}
@@ -2188,8 +2226,8 @@ export default function App() {
                                   {idx + 1}
                                 </span>
                                 <div>
-                                  <span className={`text-xs font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ข้อที่ {idx + 1}</span>
-                                  <div className="text-xs font-bold text-[#9E948A]">ตอบ: {item.chosenNameEn || 'ไม่ได้ตอบ'}</div>
+                                  <span className={`text-xs font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ข้อที่ {idx + 1}</span>
+                                  <div className="text-xs font-bold text-[#6482A8]">ตอบ: {item.chosenNameEn || 'ไม่ได้ตอบ'}</div>
                                 </div>
                               </div>
                               <span className={`text-xs font-extrabold px-3 py-1 rounded-full ${
@@ -2202,11 +2240,11 @@ export default function App() {
                             {/* EXPANDED VIEW */}
                             {isExpanded && (
                               <div className={`p-5 border-t space-y-4 ${
-                                darkMode ? 'border-[#38332E] bg-[#221F1C]' : 'border-[#E6E0D4] bg-[#FAF7F2]'
+                                darkMode ? 'border-[#1E3A6E] bg-[#081329]' : 'border-[#BAE0FF] bg-[#F0F7FF]'
                               }`}>
                                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
                                   <div className={`lg:col-span-6 border rounded-2xl p-4 flex items-center justify-center min-h-[260px] ${
-                                    darkMode ? 'bg-[#181615] border-[#38332E]' : 'bg-white border-[#E6E0D4]'
+                                    darkMode ? 'bg-[#060E1F] border-[#1E3A6E]' : 'bg-white border-[#BAE0FF]'
                                   }`}>
                                     <img
                                       src={item.imageUrl}
@@ -2216,16 +2254,16 @@ export default function App() {
                                     />
                                   </div>
                                   <div className={`lg:col-span-6 border rounded-2xl p-5 space-y-3 flex flex-col justify-between ${
-                                    darkMode ? 'bg-[#181615] border-[#38332E]' : 'bg-white border-[#E6E0D4]'
+                                    darkMode ? 'bg-[#060E1F] border-[#1E3A6E]' : 'bg-white border-[#BAE0FF]'
                                   }`}>
-                                    <h4 className={`text-sm font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                                    <h4 className={`text-sm font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                                       {latestResultRecord.examMode === 'fill' ? 'พิมพ์ชื่อภาษาอังกฤษของกระดูกในภาพ:' : 'กระดูกส่วนที่ชี้ในภาพคือข้อใด?'}
                                     </h4>
 
                                     {latestResultRecord.examMode === 'fill' ? (
                                       <div className="space-y-3 py-2">
                                         <div className={`p-3 border rounded-xl text-xs ${
-                                          darkMode ? 'bg-[#221F1C] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+                                          darkMode ? 'bg-[#0C1933] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                                         }`}>
                                           <b>คำตอบที่คุณพิมพ์:</b> <span className={item.isCorrect ? 'text-[#10B981] font-bold' : 'text-[#EF4444] font-bold'}>{item.chosenNameEn || 'ไม่ได้ตอบ'}</span>
                                         </div>
@@ -2241,7 +2279,7 @@ export default function App() {
                                           const isChosenUser = opt.nameEn === item.chosenNameEn;
                                           const isTheCorrectOne = opt.nameEn === item.boneNameEn;
 
-                                          let btnStyle = darkMode ? 'bg-[#221F1C] border-[#38332E] text-neutral-300' : 'bg-[#FAF7F2] border-[#E6E0D4] text-[#2C2623]';
+                                          let btnStyle = darkMode ? 'bg-[#0C1933] border-[#1E3A6E] text-sky-100' : 'bg-[#F0F7FF] border-[#BAE0FF] text-[#0B192C]';
                                           if (isTheCorrectOne) {
                                             btnStyle = 'bg-[#10B981] text-white border-[#10B981] font-extrabold';
                                           } else if (isChosenUser && !item.isCorrect) {
@@ -2273,7 +2311,7 @@ export default function App() {
                   </div>
 
                   <div className="flex gap-3 pt-2">
-                    <button onClick={() => { SoundFX.click(); setScreen('home'); }} className="flex-1 py-3.5 bg-[#C86D51] text-white rounded-xl text-xs font-extrabold hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-xs">
+                    <button onClick={() => { SoundFX.click(); setScreen('home'); }} className="flex-1 py-3.5 bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white rounded-xl text-xs font-extrabold hover:-translate-y-0.5 active:translate-y-0 transition-all cursor-pointer shadow-xs">
                       กลับหน้าหลัก
                     </button>
                   </div>
@@ -2288,14 +2326,14 @@ export default function App() {
           <div className="max-w-3xl mx-auto space-y-6">
             <div className="flex justify-between items-center">
               <div>
-                <h2 className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ประวัติคะแนนของฉัน</h2>
-                <p className="text-xs text-[#9E948A]">
-                  แสดงข้อมูลเฉพาะบัญชี: <span className="font-bold text-[#C86D51]">{user?.email || 'ยังไม่ได้เข้าสู่ระบบ'}</span>
+                <h2 className={`text-xl font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ประวัติคะแนนของฉัน</h2>
+                <p className="text-xs text-[#6482A8]">
+                  แสดงข้อมูลเฉพาะบัญชี: <span className="font-bold text-[#0284C7] dark:text-[#38BDF8]">{user?.email || 'ยังไม่ได้เข้าสู่ระบบ'}</span>
                 </p>
               </div>
               <button
                 onClick={() => { SoundFX.click(); setScreen('home'); }}
-                className="text-xs font-bold text-[#C86D51] hover:underline cursor-pointer"
+                className="text-xs font-bold text-[#0284C7] dark:text-[#38BDF8] hover:underline cursor-pointer"
               >
                 ← กลับหน้าหลัก
               </button>
@@ -2303,33 +2341,33 @@ export default function App() {
 
             {!user ? (
               <div className={`border rounded-3xl p-8 text-center space-y-4 ${
-                darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
               }`}>
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto ${
-                  darkMode ? 'bg-[#292522] text-[#C86D51]' : 'bg-[#F3EFE6] text-[#C86D51]'
+                  darkMode ? 'bg-[#15284C] text-[#38BDF8]' : 'bg-[#E2F0FF] text-[#0284C7]'
                 }`}>
                   <Lock className="w-6 h-6" />
                 </div>
-                <div className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>กรุณาเข้าสู่ระบบเพื่อดูประวัติคะแนนส่วนตัว</div>
-                <p className="text-xs text-[#9E948A]">ระบบแยกประวัติการสอบของแต่ละบัญชีออกจากกัน เพื่อความเป็นส่วนตัวและความถูกต้องของข้อมูล</p>
+                <div className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>กรุณาเข้าสู่ระบบเพื่อดูประวัติคะแนนส่วนตัว</div>
+                <p className="text-xs text-[#6482A8]">ระบบแยกประวัติการสอบของแต่ละบัญชีออกจากกัน เพื่อความเป็นส่วนตัวและความถูกต้องของข้อมูล</p>
                 <button
                   onClick={handleGoogleSignIn}
-                  className="px-6 py-3 rounded-xl bg-[#C86D51] text-white text-xs font-extrabold shadow-xs hover:bg-[#b05b41] transition-all cursor-pointer"
+                  className="px-6 py-3 rounded-xl bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white text-xs font-extrabold shadow-xs hover:opacity-95 transition-all cursor-pointer"
                 >
                   เข้าสู่ระบบด้วย Google
                 </button>
               </div>
             ) : scoreHistory.length === 0 ? (
               <div className={`border rounded-3xl p-8 text-center space-y-3 ${
-                darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
               }`}>
                 <div className={`w-12 h-12 rounded-2xl flex items-center justify-center mx-auto ${
-                  darkMode ? 'bg-[#292522] text-[#9E948A]' : 'bg-[#F3EFE6] text-[#786F68]'
+                  darkMode ? 'bg-[#15284C] text-[#6482A8]' : 'bg-[#E2F0FF] text-[#4C6A92]'
                 }`}>
                   <History className="w-6 h-6" />
                 </div>
-                <div className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>ยังไม่มีประวัติคะแนนในบัญชีนี้</div>
-                <p className="text-xs text-[#9E948A]">เมื่อคุณทำแบบทดสอบจบ ระบบจะบันทึกผลสอบส่วนตัวของคุณไว้ที่นี่โดยอัตโนมัติ</p>
+                <div className={`text-sm font-bold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>ยังไม่มีประวัติคะแนนในบัญชีนี้</div>
+                <p className="text-xs text-[#6482A8]">เมื่อคุณทำแบบทดสอบจบ ระบบจะบันทึกผลสอบส่วนตัวของคุณไว้ที่นี่โดยอัตโนมัติ</p>
               </div>
             ) : (
               <div className="space-y-3">
@@ -2343,8 +2381,8 @@ export default function App() {
                         setSelectedHistoryDetail(item);
                         setHistoryDetailExpandedIdx(null);
                       }}
-                      className={`border rounded-2xl p-4 flex items-center justify-between shadow-xs hover:border-[#C86D51] hover:-translate-y-0.5 transition-all cursor-pointer group ${
-                        darkMode ? 'bg-[#1A1816] border-[#2C2723]' : 'bg-white border-[#E6E0D4]'
+                      className={`border rounded-2xl p-4 flex items-center justify-between shadow-xs hover:border-[#0284C7] dark:hover:border-[#38BDF8] hover:-translate-y-0.5 transition-all cursor-pointer group ${
+                        darkMode ? 'bg-[#0C1933] border-[#1A2F5A]' : 'bg-white border-[#BAE0FF]'
                       }`}
                     >
                       <div className="flex items-center gap-3.5">
@@ -2352,15 +2390,15 @@ export default function App() {
                           {renderAvatarIcon(item.avatarId, "w-5 h-5")}
                         </div>
                         <div>
-                          <div className={`font-extrabold text-sm flex items-center gap-2 ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                          <div className={`font-extrabold text-sm flex items-center gap-2 ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                             <span>{item.playerName}</span>
                             {item.userEmail && (
-                              <span className="text-[10px] bg-[#ECFDF5] text-[#059669] px-2 py-0.5 rounded-md font-bold">
+                              <span className="text-[10px] bg-[#E0F2FE] text-[#0284C7] px-2 py-0.5 rounded-md font-bold">
                                 {item.userEmail}
                               </span>
                             )}
                           </div>
-                          <div className="text-xs text-[#9E948A] mt-0.5">
+                          <div className="text-xs text-[#6482A8] mt-0.5">
                             หมวด: {item.category} • ครั้งที่ {item.attemptNumber} • {item.timestamp}
                           </div>
                         </div>
@@ -2368,10 +2406,10 @@ export default function App() {
                       <div className="flex items-center gap-3">
                         <div className="text-right">
                           <div className="text-base font-black text-[#10B981]">{item.score} / {item.total}</div>
-                          <div className="text-[11px] font-bold text-[#9E948A]">({item.percentage}%)</div>
+                          <div className="text-[11px] font-bold text-[#6482A8]">({item.percentage}%)</div>
                         </div>
                         <div className={`w-8 h-8 rounded-xl flex items-center justify-center transition-colors ${
-                          darkMode ? 'bg-[#292522] group-hover:bg-[#C86D51] group-hover:text-white text-[#9E948A]' : 'bg-[#FAF7F2] group-hover:bg-[#C86D51] group-hover:text-white text-[#786F68]'
+                          darkMode ? 'bg-[#15284C] group-hover:bg-[#0284C7] group-hover:text-white text-[#7E9BC2]' : 'bg-[#F0F7FF] group-hover:bg-[#0284C7] group-hover:text-white text-[#4C6A92]'
                         }`}>
                           <Eye className="w-4 h-4" />
                         </div>
@@ -2386,16 +2424,14 @@ export default function App() {
             {selectedHistoryDetail && (
               <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
                 <div className={`rounded-3xl max-w-2xl w-full max-h-[88vh] flex flex-col overflow-hidden shadow-2xl border-2 ${
-                  darkMode ? 'bg-[#1A1816] border-[#38332E]' : 'bg-white border-[#2C2623]'
+                  darkMode ? 'bg-[#0C1933] border-[#1E3A6E]' : 'bg-white border-[#0284C7]'
                 }`}>
-                  <div className={`p-5 flex justify-between items-center shrink-0 ${
-                    darkMode ? 'bg-[#292522] text-white' : 'bg-[#2C2623] text-white'
-                  }`}>
+                  <div className="p-5 flex justify-between items-center shrink-0 bg-gradient-to-r from-[#0B192C] to-[#1E3A8A] text-white">
                     <div>
                       <h3 className="font-extrabold text-base flex items-center gap-2">
                         <span>ผลสอบของ: {selectedHistoryDetail.playerName}</span>
                       </h3>
-                      <p className="text-xs text-[#94A3B8] mt-0.5">
+                      <p className="text-xs text-[#93C5FD] mt-0.5">
                         หมวด: {selectedHistoryDetail.category} • สอบเมื่อ: {selectedHistoryDetail.timestamp}
                         {selectedHistoryDetail.userEmail && ` • (${selectedHistoryDetail.userEmail})`}
                       </p>
@@ -2410,22 +2446,22 @@ export default function App() {
 
                   <div className="p-6 overflow-y-auto space-y-4">
                     <div className={`border rounded-2xl p-4 flex justify-between items-center ${
-                      darkMode ? 'bg-[#221F1C] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+                      darkMode ? 'bg-[#081329] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                     }`}>
                       <div>
-                        <div className="text-xs text-[#9E948A] font-bold">คะแนนที่ทำได้</div>
+                        <div className="text-xs text-[#6482A8] font-bold">คะแนนที่ทำได้</div>
                         <div className="text-2xl font-black text-[#10B981]">
                           {selectedHistoryDetail.score} / {selectedHistoryDetail.total} ({selectedHistoryDetail.percentage}%)
                         </div>
                       </div>
-                      <div className="text-right text-xs font-bold text-[#9E948A]">
+                      <div className="text-right text-xs font-bold text-[#6482A8]">
                         <div>รูปแบบ: {selectedHistoryDetail.examMode}</div>
                         <div>เวลาที่ใช้: {selectedHistoryDetail.durationSec} วินาที</div>
                       </div>
                     </div>
 
                     <div className="flex items-center justify-between pt-1">
-                      <h4 className={`text-xs font-extrabold ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>
+                      <h4 className={`text-xs font-extrabold ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>
                         ข้อสอบทั้งหมด ({selectedHistoryDetail.details?.length || 0} ข้อ) - คลิกข้อเพื่อดูรูปภาพและช้อยส์:
                       </h4>
                     </div>
@@ -2437,7 +2473,7 @@ export default function App() {
                           <div
                             key={qIdx}
                             className={`border rounded-2xl overflow-hidden shadow-xs transition-all ${
-                              darkMode ? 'border-[#38332E] bg-[#1C1A18]' : 'border-[#E6E0D4] bg-white'
+                              darkMode ? 'border-[#1E3A6E] bg-[#0C1933]' : 'border-[#BAE0FF] bg-white'
                             }`}
                           >
                             <div
@@ -2455,8 +2491,8 @@ export default function App() {
                                   {qIdx + 1}
                                 </span>
                                 <div>
-                                  <span className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#2C2623]'}`}>{q.boneNameEn}</span>
-                                  <div className="text-xs text-[#9E948A]">
+                                  <span className={`font-extrabold text-sm ${darkMode ? 'text-white' : 'text-[#0B192C]'}`}>{q.boneNameEn}</span>
+                                  <div className="text-xs text-[#6482A8]">
                                     คำตอบที่เลือก: <b className={q.isCorrect ? 'text-[#10B981]' : 'text-[#EF4444]'}>{q.chosenNameEn || 'ไม่ได้ตอบ'}</b>
                                   </div>
                                 </div>
@@ -2467,17 +2503,17 @@ export default function App() {
                                 }`}>
                                   {q.isCorrect ? 'ถูกต้อง' : 'ผิด'}
                                 </span>
-                                <ChevronRight className={`w-4 h-4 text-[#9E948A] transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
+                                <ChevronRight className={`w-4 h-4 text-[#6482A8] transition-transform ${isExpanded ? 'rotate-90' : ''}`} />
                               </div>
                             </div>
 
                             {isExpanded && (
                               <div className={`p-4 border-t space-y-4 ${
-                                darkMode ? 'border-[#38332E] bg-[#221F1C]' : 'border-[#E6E0D4] bg-[#FAF7F2]'
+                                darkMode ? 'border-[#1E3A6E] bg-[#081329]' : 'border-[#BAE0FF] bg-[#F0F7FF]'
                               }`}>
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                   <div className={`border rounded-xl p-3 flex items-center justify-center min-h-[180px] ${
-                                    darkMode ? 'bg-[#181615] border-[#38332E]' : 'bg-white border-[#E6E0D4]'
+                                    darkMode ? 'bg-[#060E1F] border-[#1E3A6E]' : 'bg-white border-[#BAE0FF]'
                                   }`}>
                                     {q.imageUrl ? (
                                       <img
@@ -2487,21 +2523,21 @@ export default function App() {
                                         onError={(e) => handleSafeImageFallback(e, q.imageUrl)}
                                       />
                                     ) : (
-                                      <span className="text-xs text-[#9E948A]">ไม่มีรูปภาพ</span>
+                                      <span className="text-xs text-[#6482A8]">ไม่มีรูปภาพ</span>
                                     )}
                                   </div>
                                   <div className={`border rounded-xl p-4 flex flex-col justify-between space-y-2 ${
-                                    darkMode ? 'bg-[#181615] border-[#38332E]' : 'bg-white border-[#E6E0D4]'
+                                    darkMode ? 'bg-[#060E1F] border-[#1E3A6E]' : 'bg-white border-[#BAE0FF]'
                                   }`}>
                                     <div className="space-y-2">
-                                      <div className="text-xs text-[#9E948A] font-bold">ชื่อกระดูกที่ถูกต้อง:</div>
+                                      <div className="text-xs text-[#6482A8] font-bold">ชื่อกระดูกที่ถูกต้อง:</div>
                                       <div className={`text-base font-black text-[#10B981] px-3 py-1.5 rounded-lg border ${
                                         darkMode ? 'bg-[#10B981]/15 border-[#10B981]/40' : 'bg-[#ECFDF5] border-[#10B981]/30'
                                       }`}>
                                         {q.boneNameEn}
                                       </div>
 
-                                      <div className="text-xs text-[#9E948A] font-bold pt-1">คำตอบของผู้สอบ:</div>
+                                      <div className="text-xs text-[#6482A8] font-bold pt-1">คำตอบของผู้สอบ:</div>
                                       <div className={`text-sm font-extrabold px-3 py-1.5 rounded-lg border ${
                                         q.isCorrect 
                                           ? darkMode ? 'bg-[#10B981]/15 text-[#10B981] border-[#10B981]/40' : 'bg-[#ECFDF5] text-[#059669] border-[#10B981]/30'
@@ -2510,7 +2546,7 @@ export default function App() {
                                         {q.chosenNameEn || 'ไม่ได้ตอบ'}
                                       </div>
                                     </div>
-                                    <div className="text-[11px] text-[#9E948A]">หมายเลขข้ออ้างอิง: #{q.num || qIdx + 1}</div>
+                                    <div className="text-[11px] text-[#6482A8]">หมายเลขข้ออ้างอิง: #{q.num || qIdx + 1}</div>
                                   </div>
                                 </div>
                               </div>
@@ -2522,11 +2558,11 @@ export default function App() {
                   </div>
 
                   <div className={`p-4 border-t shrink-0 text-right ${
-                    darkMode ? 'bg-[#221F1C] border-[#38332E]' : 'bg-[#FAF7F2] border-[#E6E0D4]'
+                    darkMode ? 'bg-[#081329] border-[#1E3A6E]' : 'bg-[#F0F7FF] border-[#BAE0FF]'
                   }`}>
                     <button
                       onClick={() => { SoundFX.click(); setSelectedHistoryDetail(null); }}
-                      className="px-6 py-2.5 bg-[#C86D51] text-white rounded-xl text-xs font-extrabold hover:bg-[#b05b41] transition-all cursor-pointer shadow-xs"
+                      className="px-6 py-2.5 bg-gradient-to-r from-[#0284C7] to-[#2563EB] text-white rounded-xl text-xs font-extrabold hover:opacity-95 transition-all cursor-pointer shadow-xs"
                     >
                       ปิดหน้าต่าง
                     </button>
